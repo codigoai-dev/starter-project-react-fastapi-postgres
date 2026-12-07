@@ -103,10 +103,11 @@ for (const file of await walk('app', /\.(ts|tsx)$/)) {
   }
 }
 
-// A feature's tables are used only by that feature (and by versions that replace it).
+// A module's tables are used only by that module (and by versions that replace it).
 const owner = await tables(found.keys());
-for (const file of await walk('features', /\.(py|sql)$/)) {
-  const me = file.split(sep)[1];
+for (const file of [...(await walk('features', /\.(py|sql)$/)), ...(await walk('core', /\.(py|sql)$/))]) {
+  const [top, folder] = file.split(sep);
+  const me = top === 'core' ? 'core' : folder;
   const text = await readFile(file, 'utf8');
   const family = new Set([me]);
   for (let old = found.get(me)?.replaces; old && !family.has(old); old = found.get(old)?.replaces) family.add(old);
