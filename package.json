@@ -10,7 +10,7 @@
     "dev": "node scripts/dev.mjs",
     "prebuild": "node scripts/registry.mjs && node scripts/check.mjs",
     "build": "tsc && vite build && vite build --ssr app/frontend/prerender.tsx --outDir dist/prerender && node dist/prerender/prerender.js",
-    "start": "node scripts/py.mjs -m uvicorn app.backend.main:app --port 3000",
+    "start": "node scripts/py.mjs -m app.backend.main",
     "test": "node --test \"core/**/*.test.ts\" \"features/**/*.test.ts\" && node scripts/py.mjs scripts/test.py",
     "check": "node scripts/registry.mjs && node scripts/check.mjs",
     "new": "node scripts/new.mjs",

@@ -58,12 +58,23 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 pages = []
 
 
+def origin_of(address):
+    """scheme://host[:port], without a default port."""
+    parts = urlsplit(address)
+    default = {"http": ":80", "https": ":443"}.get(parts.scheme, "")
+    return f"{parts.scheme}://{parts.netloc.lower().removesuffix(default)}"
+
+
 @app.middleware("http")
 async def same_origin(request: Request, call_next):
-    """Refuse changes sent from another website."""
+    """Refuse changes sent from another website.
+
+    The sender must match this request's scheme, host and port, or the public SITE_URL (for HTTPS proxies).
+    """
     origin = request.headers.get("origin")
     if (request.url.path.startswith("/api/") and request.method not in ("GET", "HEAD", "OPTIONS")
-            and origin and urlsplit(origin).netloc != request.headers.get("host")):
+            and origin and origin_of(origin) not in (
+                origin_of(f"{request.url.scheme}://{request.headers.get('host')}"), origin_of(SITE_URL))):
         return JSONResponse({"error": "Forbidden"}, 403)
     return await call_next(request)
 
@@ -192,3 +203,9 @@ async def failed(_request: Request, _error):
 static = ROOT / ("public" if DEV else "dist/client")
 if static.is_dir():
     app.mount("/", StaticFiles(directory=static))
+
+
+if __name__ == "__main__":  # npm start
+    import uvicorn
+
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "3000")))

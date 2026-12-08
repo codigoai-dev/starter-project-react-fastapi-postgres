@@ -16,7 +16,7 @@ for (const dir of ['core', 'features']) {
 }
 const children = [
   spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--logLevel', 'warn'], { stdio: 'inherit' }),
-  spawn(python, ['-m', 'uvicorn', 'app.backend.main:app', '--port', '3000', '--reload', '--reload-dir', 'app',
+  spawn(python, ['-m', 'uvicorn', 'app.backend.main:app', '--port', process.env.PORT ?? '3000', '--reload', '--reload-dir', 'app',
     '--reload-dir', 'core', '--reload-dir', 'features', '--reload-include', '*.json'],
   { stdio: 'inherit', env: { ...process.env, APP_DEV: '1' } }),
 ];
