@@ -1,10 +1,10 @@
 # Free FastAPI + React + PostgreSQL Starter Template
 
-A free FastAPI + React + PostgreSQL starter template and boilerplate for building websites or web apps with an AI coding agent. It gives you a shared map of app wiring, core capabilities and optional features. A skeleton, not a finished product: no theme, content or optional features are included.
+A free FastAPI + React + PostgreSQL starter template and boilerplate for building websites or web apps with an AI coding agent. The starter project separates app wiring, core capabilities and optional features. A skeleton, not a finished product: no theme, content or optional features are included.
 
 [Free FastAPI + React + PostgreSQL starter template: details and setup](https://codigoai.dev/library/stacks/react-fastapi-postgres).
 
-Related: [React + Django + PostgreSQL](https://github.com/codigoai-dev/starter-project-react-django-postgres) · [React + Go + PostgreSQL](https://github.com/codigoai-dev/starter-project-react-go-postgres) · [Next.js + PostgreSQL](https://github.com/codigoai-dev/starter-project-nextjs-postgres) · [All starter projects](https://codigoai.dev/library/stacks).
+Related: [React + Django + PostgreSQL](https://github.com/codigoai-dev/starter-project-react-django-postgres) · [React + Go + PostgreSQL](https://github.com/codigoai-dev/starter-project-react-go-postgres) · [Next.js + PostgreSQL](https://github.com/codigoai-dev/starter-project-nextjs-postgres) · [All starter templates](https://codigoai.dev/library/stacks).
 
 It keeps code in the right place. It doesn't check that the code works or is secure, so review what gets built.
 
